@@ -495,3 +495,5 @@ p { margin: 0; }
 .datatable-text td + td { font-family: inherit; }
 .split-visual .tour-media { align-content: start; }
 .split-visual .tour-shot { aspect-ratio: 4 / 3; }
+.tour-video { height: 100%; background: #fff; }
+.tour-video video { display: block; width: 100%; height: 100%; object-fit: contain; }

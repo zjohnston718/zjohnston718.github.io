@@ -62,3 +62,23 @@ document.querySelectorAll(".tour-media").forEach((media) => {
     buttons.forEach((b, n) => b.setAttribute("aria-pressed", n === i ? "true" : "false"));
   }));
 });
+
+// Looping animations in the tour (Travel visualizer): play only the visible view
+// while its card is on screen, and leave them paused with controls for reduced motion.
+(() => {
+  const videos = Array.from(document.querySelectorAll(".tour-video video"));
+  if (!videos.length) return;
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const shown = (v) => !v.parentElement.hidden && v.dataset.onscreen === "1";
+  const sync = () => videos.forEach((v) => {
+    v.controls = still.matches;
+    if (shown(v) && !still.matches) { v.play().catch(() => {}); } else if (!still.matches || !shown(v)) { v.pause(); }
+  });
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { e.target.dataset.onscreen = e.isIntersecting ? "1" : "0"; });
+    sync();
+  }, { threshold: 0.5 });
+  videos.forEach((v) => io.observe(v));
+  document.querySelectorAll(".tour-media .view-switch button").forEach((b) => b.addEventListener("click", () => setTimeout(sync)));
+  still.addEventListener("change", sync);
+})();
