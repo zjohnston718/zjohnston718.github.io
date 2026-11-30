@@ -5,6 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Driver-in-the-loop simulator | Zachary Johnston</title>
 <meta name="description" content="An Assetto Corsa digital twin of an FSAE car, running physics from a custom suspension app, a TTC tire fit and team CFD: a case study by Zachary Johnston.">
+<link rel="canonical" href="https://zjohnston718.github.io/driver-in-the-loop.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1d7656">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zachary Johnston">
+<meta property="og:title" content="Driver-in-the-loop simulator | Zachary Johnston">
+<meta property="og:description" content="An Assetto Corsa digital twin of an FSAE car, running physics from a custom suspension app, a TTC tire fit and team CFD: a case study by Zachary Johnston.">
+<meta property="og:url" content="https://zjohnston718.github.io/driver-in-the-loop.html">
+<meta property="og:image" content="https://zjohnston718.github.io/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Binghamton Motorsports FSAE car rendered on a race track at dusk">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
@@ -26,11 +41,11 @@
       <header class="case-head">
         <a class="crumb" href="./#projects">All projects</a>
         <h1>Driver-in-the-loop simulator</h1>
-        <p class="case-summary">A drivable digital twin of our car in Assetto Corsa. It uses my Blender model of last season's car, running this season's physics: suspension from my Suspension App, tires from my TTC fit and aerodynamics from the team's CFD. The team can drive the new car, and swap designs from the setup menu, before it exists.</p>
+        <p class="case-summary">A drivable digital twin of our car in Assetto Corsa. It uses my Blender model of last season's car, running this season's physics: suspension from my Suspension App, tires from my TTC fit and aerodynamics from the team's CFD. The team can drive the new car, and switch between design options from the setup menu, before it's built.</p>
         <dl class="meta">
           <div><dt>Role</dt><dd>Built the car model and physics; Vehicle Dynamics Lead</dd></div>
           <div><dt>Team</dt><dd>Binghamton Motorsports (FSAE)</dd></div>
-          <div><dt>Timeline</dt><dd>Jan 2026 to present</dd></div>
+          <div><dt>Timeline</dt><dd>Jan 2026 – present</dd></div>
           <div><dt>Tools</dt><dd>Assetto Corsa, Custom Shaders Patch, Blender, MATLAB (Suspension App), Lua</dd></div>
         </dl>
       <div class="case-cta"><a class="btn btn-solid" href="./#car-steering">See it on the car</a></div>
@@ -41,7 +56,7 @@
       </figure>
       <div class="results">
         <div class="result"><span class="result-value">23</span><span class="result-label">aerodynamic designs from teammates' CFD, swappable from the setup menu</span></div>
-        <div class="result"><span class="result-value">+9% / +30%</span><span class="result-label">front / rear wheel-rate rocker plates I designed after the sim showed a soft car</span></div>
+        <div class="result"><span class="result-value">+9% / +30%</span><span class="result-label">front / rear wheel-rate rocker plates I designed after the sim showed a soft front end</span></div>
         <div class="result"><span class="result-value">2</span><span class="result-label">physics versions: standard Assetto Corsa and extended CSP physics</span></div>
       </div>
       <div class="case-body">
@@ -86,17 +101,17 @@
         <section class="case-section">
           <h2>Extended physics</h2>
           <div class="prose">
-            <p>A second version runs on Custom Shaders Patch physics. Drive and brake torque react through the chassis, as they do with our inboard differential, and suspension travel stops exactly where the hardware does: at the spring's 50.8 mm compression limit and the shock's top-out. A small Lua script logs suspension travel and in-game tire forces while driving, so ride height, the spring limit and the tire model can be checked against the Suspension App and the TTC fit.</p>
+            <p>A second version runs on Custom Shaders Patch physics. Drive and brake torque react through the chassis, as they do with our inboard differential, and suspension travel stops exactly where the hardware does: at the spring's 50.8&nbsp;mm compression limit and the shock's top-out. A small Lua script logs suspension travel and in-game tire forces while driving, so ride height, the spring limit and the tire model can be checked against the Suspension App and the TTC fit.</p>
           </div>
         </section>
         <section class="case-section">
           <h2>Results</h2>
           <div class="prose">
-            <p>Several teammates and I drove it, and we found the front end soft. That led me to design alternate rocker plates for the <a href="suspension-components.html">rockers</a> that raise wheel rate by 9% at the front and 30% at the rear on the same centerpieces, keeping the required travel.</p>
+            <p>Several teammates and I drove it, and we found the front end soft. That led me to design <a href="suspension-components.html">alternate rocker plates</a> that raise wheel rate by 9% at the front and 30% at the rear on the same centerpieces, while keeping the required travel.</p>
           </div>
         </section>
         <section class="case-section">
-          <h2>What I'd do next</h2>
+          <h2>Next steps</h2>
           <div class="prose">
             <ul>
               <li>Model the new car, starting with my rockers and shock towers, so the visible suspension matches the physics.</li>
@@ -113,7 +128,7 @@
     </main>
     <footer class="site-foot">
   <div class="wrap">
-    <p>© <span data-year>2026</span> Zachary Johnston. The 3D car is the team's Fusion 360 assembly, prepared and textured by me in Blender and rendered live with three.js.</p>
+    <p>© <span data-year>2026</span> Zachary Johnston. The 3D car is the team's Fusion 360 assembly, which I prepared and textured in Blender; it's rendered live with three.js.</p>
   </div>
 </footer>
 <script src="site.js" defer></script>

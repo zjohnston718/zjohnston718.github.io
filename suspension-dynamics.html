@@ -4,7 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>FSAE Suspension App | Zachary Johnston</title>
-<meta name="description" content="FSAE Suspension App: engineering case study by Zachary Johnston.">
+<meta name="description" content="The FSAE Suspension App: a MATLAB tool that replaced Binghamton Motorsports' paper suspension calculations and drove the design of eight components on the 2027 car. A project by Zachary Johnston.">
+<link rel="canonical" href="https://zjohnston718.github.io/suspension-dynamics.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1d7656">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zachary Johnston">
+<meta property="og:title" content="FSAE Suspension App | Zachary Johnston">
+<meta property="og:description" content="The FSAE Suspension App: a MATLAB tool that replaced Binghamton Motorsports' paper suspension calculations and drove the design of eight components on the 2027 car. A project by Zachary Johnston.">
+<meta property="og:url" content="https://zjohnston718.github.io/suspension-dynamics.html">
+<meta property="og:image" content="https://zjohnston718.github.io/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Binghamton Motorsports FSAE car rendered on a race track at dusk">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
@@ -26,7 +41,7 @@
       <header class="case-head">
         <a class="crumb" href="./#projects">All projects</a>
         <h1>FSAE Suspension App</h1>
-        <p class="case-summary">A MATLAB application that replaced Binghamton Motorsports' paper suspension calculations with one code-based model of the car. Geometry, coilover hardware, mass, tires, anti-roll bars and component loads are solved together, so every result describes the same car, and anyone on the team can see how the car is currently modeled and how it will behave.</p>
+        <p class="case-summary">A MATLAB app that replaced Binghamton Motorsports' paper suspension calculations with a single model of the car. Geometry, coilovers, mass, tires, anti-roll bars and component loads are solved together, so every result describes the same car, and anyone on the team can open it to see how the car is set up and how it should behave.</p>
         <dl class="meta">
           <div><dt>Role</dt><dd>Developer; Vehicle Dynamics Lead</dd></div>
           <div><dt>Team</dt><dd>Binghamton Motorsports (FSAE)</dd></div>
@@ -40,7 +55,7 @@
         <figcaption>The Solvers tab. Tick the outputs you need (left), and the app lists every input they depend on, with its value and where it came from: CAD, measurement or lab data (middle). Results show this setup beside the saved car model, with plots (right). Select the image to view it full size.</figcaption>
       </figure>
       <div class="results">
-        <div class="result"><span class="result-value">1st</span><span class="result-label">computational suspension design workflow in team history</span></div>
+        <div class="result"><span class="result-value">1st</span><span class="result-label">computational suspension design tool in team history</span></div>
         <div class="result"><span class="result-value">8</span><span class="result-label">suspension components on this year's car designed from its results</span></div>
         <div class="result"><span class="result-value">20,000</span><span class="result-label">rocker layouts tested per axle in a single design search</span></div>
       </div>
@@ -49,7 +64,7 @@
           <div class="split-text">
             <h2>Why replace paper calculations</h2>
             <div class="prose">
-              <p>Every previous season designed the suspension on paper. But suspension decisions are coupled: move one rocker pickup and the motion ratio, ride height, travel and link loads all change. On paper, that's a chain of separate hand calculations, each for one setup at one position, and they can each be right and still disagree.</p>
+              <p>Until this season, the team designed its suspension on paper. But suspension decisions are coupled: move one rocker pickup and the motion ratio, ride height, travel and link loads all change. On paper, that's a chain of separate hand calculations, each for one setup at one position, and they can each be right and still disagree.</p>
               <p>The app solves the whole chain together from one model of the car.</p>
             </div>
           </div>
@@ -75,7 +90,7 @@
             <h2>One model the whole team works from</h2>
             <div class="prose">
               <p>Before the app, the current state of the suspension lived in meetings and conversations, and two people could easily be working from different versions of the car. Now one car model is the reference. When a hardpoint, spring or mass changes, it changes in one place, and every result follows. Teammates get it from a master file on the team's shared Google Drive. Each version is numbered, and opening a new one lists what changed since the last.</p>
-              <p>Anyone on the team can open the compiled app, no MATLAB license needed, and see how the car is modeled and how it will behave. That has cut down confusion between teammates and subteams about what the car is and what it will do.</p>
+              <p>The app is compiled, so anyone on the team can run it without a MATLAB license. That alone has cleared up a lot of confusion between subteams about what the car actually is.</p>
             </div>
           </div>
           <div class="split-visual">
@@ -212,7 +227,7 @@
               <div class="tour-text">
                 <p class="tab-kicker">Tab 9 of 12</p>
                 <h3>Keep-out</h3>
-                <p>Sweeps every suspension part and wheel through travel, and through steering at the front, padded by a margin (5 mm here).</p>
+                <p>Sweeps every suspension part and wheel through travel, and through steering at the front, padded by a margin (5&nbsp;mm here).</p>
                 <dl class="tab-facts">
                   <div><dt>Gives the team</dt><dd>Keep-out volumes the frame and other subteams can import into Fusion 360 and design around.</dd></div>
                   <div><dt>On paper</dt><dd>Clearance checked at a few positions.</dd></div>
@@ -268,13 +283,12 @@
           <div class="split-text">
             <h2>Impact on this year's car</h2>
             <div class="prose">
-              <p>The app now drives the suspension team's design decisions:</p>
+              <p>Eight parts on this year's car were designed from the app's results, and it supplied the FEA force tables for each of them:</p>
               <ul>
                 <li>Front and rear rockers (I designed the rear and finished a teammate's front design)</li>
                 <li>Front and rear shock towers (I designed both; see <a href="suspension-components.html">component design</a>)</li>
                 <li>Front and rear pushrods</li>
                 <li>Front and rear anti-roll bars, including the full load package for a teammate's redesign</li>
-                <li>FEA force tables for all of these parts</li>
               </ul>
               <p>Other subteams use its outputs too: ride height for aero and the frame, and center of gravity height, mass and weight distribution for brakes, traction control and aero.</p>
             </div>
@@ -293,12 +307,12 @@
             <h2>Example: the rocker geometry</h2>
             <div class="prose">
               <p>Last year's rockers were designed with code that contained an error. Reconstructed in the app, they give a motion ratio at static ride of about 1.07 front and 0.97 rear. This year's rockers bring it to about 0.71 and 0.75, the value last year's design was aiming for.</p>
-              <p>The lower motion ratio fits more wheel travel inside the same shock and spring limits. Total usable travel grows from about 41 to 62 mm at the front and 45 to 60 mm at the rear, above the FSAE minimum of 50.8 mm (2 in), and the added droop keeps the tires on the ground. We kept the springs and designed around the lower wheel rate, which suited the team's goal of more mechanical grip on bumpier courses.</p>
+              <p>The lower motion ratio fits more wheel travel inside the same shock and spring limits. Usable travel grows from about 41&nbsp;mm to at least 61&nbsp;mm at the front and from 45&nbsp;mm to at least 59&nbsp;mm at the rear, comfortably above the FSAE minimum of 50&nbsp;mm, and the added droop helps keep the tires on the ground. We kept the springs and designed around the lower wheel rate, which suited the team's goal of more mechanical grip on bumpier courses.</p>
             </div>
           </div>
           <figure class="split-visual">
             <a href="rocker-motion-ratio-compact.webp"><img src="rocker-motion-ratio-compact.webp" width="1056" height="1100" loading="lazy" alt="Motion ratio against wheel travel. Front: last year about 1.07 from 10 mm droop to 31 mm bump; this year about 0.71 from 28 mm droop to 34 mm bump. Rear: last year 0.94 to 1.03 over 17 mm droop to 28 mm bump; this year 0.69 to 0.78 over 32 mm droop to 28 mm bump."></a>
-            <figcaption>Motion ratio through the usable travel from static ride (313.5 kg with driver) at the planned pushrod and collar settings. Last year's setup is reconstructed in the app, not measured as built.</figcaption>
+            <figcaption>Motion ratio through the usable travel from static ride (313.5&nbsp;kg with driver) at the planned pushrod and collar settings. Last year's setup is reconstructed in the app, not measured as built.</figcaption>
           </figure>
         </section>
 
@@ -313,7 +327,7 @@
           <div class="split-visual">
             <ol class="steps">
               <li><strong>ANSYS Motion</strong><span>The team's first kinematic model of the suspension, from May 2026.</span></li>
-              <li><strong>MATLAB model</strong><span>Rebuilt from the Motion model when license limits ruled it out, and validated against it.</span></li>
+              <li><strong>MATLAB model</strong><span>Rebuilt in MATLAB when license limits made Motion impractical, and validated against it.</span></li>
               <li><strong>Suspension App</strong><span>The MATLAB scripts combined into one app with a shared car model, compiled so the whole team can run it.</span></li>
             </ol>
           </div>
@@ -327,10 +341,10 @@
               <p>Next:</p>
               <ul>
                 <li>Compare predicted ride height, travel and loads with measurements on the new car.</li>
-                <li>A live alert when two teammates are making changes in the app at the same time.</li>
-                <li>Design searches for other components (control arms, steering column, uprights) on the same architecture as the rocker search.</li>
-                <li>A road visualization that shows the suspension moving and the tire forces changing through travel.</li>
-                <li>A lap-time simulation to evaluate full-car performance on different tracks.</li>
+                <li>Warn teammates when two people are editing the car model at the same time.</li>
+                <li>Extend the design search to other components, such as control arms, the steering column and uprights.</li>
+                <li>Add road inputs and tire forces to the travel visualizer.</li>
+                <li>Build a lap-time simulation to compare full-car performance on different tracks.</li>
               </ul>
             </div>
           </div>
@@ -349,7 +363,7 @@
     </main>
     <footer class="site-foot">
   <div class="wrap">
-    <p>© <span data-year>2026</span> Zachary Johnston. The 3D car is the team's Fusion 360 assembly, prepared and textured by me in Blender and rendered live with three.js.</p>
+    <p>© <span data-year>2026</span> Zachary Johnston. The 3D car is the team's Fusion 360 assembly, which I prepared and textured in Blender; it's rendered live with three.js.</p>
   </div>
 </footer>
 <script src="site.js" defer></script>

@@ -4,7 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tire data analysis | Zachary Johnston</title>
-<meta name="description" content="Tire data analysis: engineering case study by Zachary Johnston.">
+<meta name="description" content="Pacejka Magic Formula tire models fitted to TTC data for Binghamton Motorsports' FSAE car, now used to set tire pressure, camber and FEA tire loads. A project by Zachary Johnston.">
+<link rel="canonical" href="https://zjohnston718.github.io/tire-model.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1d7656">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zachary Johnston">
+<meta property="og:title" content="Tire data analysis | Zachary Johnston">
+<meta property="og:description" content="Pacejka Magic Formula tire models fitted to TTC data for Binghamton Motorsports' FSAE car, now used to set tire pressure, camber and FEA tire loads. A project by Zachary Johnston.">
+<meta property="og:url" content="https://zjohnston718.github.io/tire-model.html">
+<meta property="og:image" content="https://zjohnston718.github.io/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Binghamton Motorsports FSAE car rendered on a race track at dusk">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
@@ -26,11 +41,11 @@
       <header class="case-head">
         <a class="crumb" href="./#projects">All projects</a>
         <h1>Tire data analysis</h1>
-        <p class="case-summary">MATLAB fitters that turn Tire Test Consortium data into Pacejka Magic Formula models of our Hoosier tires: lateral and longitudinal force, aligning moment and combined slip. The model replaced searching raw test data by hand, runs inside the <a href="suspension-dynamics.html">FSAE Suspension App</a>, and now sets the team's tire pressures, camber targets and FEA tire loads.</p>
+        <p class="case-summary">MATLAB fitters that turn Tire Test Consortium data into Pacejka Magic Formula models of our Hoosier tires: lateral and longitudinal force, aligning moment and combined slip. It replaced hand-searching raw test data, runs inside my <a href="suspension-dynamics.html">FSAE Suspension App</a>, and is now what the team uses to set tire pressures, camber targets and FEA tire loads.</p>
         <dl class="meta">
               <div><dt>Role</dt><dd>Sole developer</dd></div>
           <div><dt>Team</dt><dd>Binghamton Motorsports (FSAE)</dd></div>
-          <div><dt>Timeline</dt><dd>March 2026 – present</dd></div>
+          <div><dt>Timeline</dt><dd>Mar 2026 – present</dd></div>
           <div><dt>Tools</dt><dd>MATLAB (lsqnonlin); Magic Formula 6.1.2</dd></div>
         </dl>
       <div class="case-cta"><a class="btn btn-solid" href="./#car-tires">See it on the car</a></div>
@@ -72,7 +87,7 @@
           <div class="split-text">
             <h2>How the model is built</h2>
             <div class="prose">
-              <p>I've done this work on my own since March 2026. The data are TTC runs for our Hoosier 43100 on a 6 in rim. Each channel is fitted to the Magic Formula 6.1.2 form with MATLAB's lsqnonlin, using a robust Huber loss (iteratively reweighted) so outlier samples don't drag the fit, and multiple starting points so the optimizer doesn't settle in a poor local minimum.</p>
+              <p>I've done this work on my own since March 2026. The data are TTC runs for our Hoosier 43100 on a 6&nbsp;in rim. Each channel is fitted to the Magic Formula 6.1.2 form with MATLAB's lsqnonlin, using a robust Huber loss (iteratively reweighted) so outlier samples don't drag the fit, and multiple starting points so the optimizer doesn't settle in a poor local minimum.</p>
               <p>The fitter checks every test for grip drift and gives each use of the model a status, so a number outside what the data support is flagged instead of trusted. The fits now run inside the Suspension App's Tyre tab.</p>
             </div>
           </div>
@@ -81,14 +96,14 @@
               <table class="datatable">
                 <thead><tr><th scope="col">Fit</th><th scope="col">RMS error</th><th scope="col">Test samples</th></tr></thead>
                 <tbody>
-                  <tr><td>Lateral force</td><td>66.9 N</td><td>50,300</td></tr>
-                  <tr><td>Aligning moment</td><td>8.19 N·m</td><td>50,300</td></tr>
-                  <tr><td>Longitudinal force</td><td>133.5 N</td><td>17,020</td></tr>
-                  <tr><td>Combined slip</td><td>190.2 N</td><td>25,310</td></tr>
+                  <tr><td>Lateral force</td><td>66.9&nbsp;N</td><td>50,300</td></tr>
+                  <tr><td>Aligning moment</td><td>8.19&nbsp;N·m</td><td>50,300</td></tr>
+                  <tr><td>Longitudinal force</td><td>133.5&nbsp;N</td><td>17,020</td></tr>
+                  <tr><td>Combined slip</td><td>190.2&nbsp;N</td><td>25,310</td></tr>
                 </tbody>
               </table>
             </div>
-            <figcaption>Root-mean-square error of each fit and the number of test samples behind it, from the app's Fit quality table (fitted 17 Oct 2026).</figcaption>
+            <figcaption>Root-mean-square error of each fit and the number of test samples behind it, from the app's Fit quality table (fitted October 17, 2026).</figcaption>
           </figure>
         </section>
 
@@ -109,7 +124,7 @@
               <div class="tour-shot"><a href="app-tyre-camber.webp" data-view="0" title="Open the original app screenshot"><img src="tyre-grip-camber.webp" width="1144" height="858" loading="lazy" alt="Peak lateral grip coefficient against camber. At 445 N grip peaks at about plus 1 degree, at 890 N at about minus 0.3 degrees, and at 1112 N at about minus 3 degrees."></a><a href="app-tyre-mz.webp" data-view="1" title="Open the original app screenshot" hidden><img src="tyre-aligning.webp" width="1144" height="858" loading="lazy" alt="Aligning moment against slip angle at three loads. At 1112 N the peaks are plus 56 and minus 69 newton-metres, and every curve sits near minus 5 newton-metres at zero slip."></a></div>
               <div class="view-switch" role="group" aria-label="Views"><button type="button" aria-pressed="true">Grip vs camber</button><button type="button" aria-pressed="false">Aligning moment</button></div>
             </div>
-            <figcaption>Model curves at 12 psi, traced from the app's Tyre tab and redrawn; select a plot to see the original. Grey bands are outside the tested range. The aligning moment sits near −5 N·m at zero slip and its peaks are unequal, the signature of conicity and ply steer.</figcaption>
+            <figcaption>Model curves at 12&nbsp;psi, traced from the app's Tyre tab and redrawn; select a plot to see the original. Grey bands are outside the tested range. The aligning moment sits near −5&nbsp;N·m at zero slip and its peaks are unequal, the signature of conicity and ply steer.</figcaption>
           </figure>
         </section>
 
@@ -162,7 +177,7 @@
     </main>
     <footer class="site-foot">
   <div class="wrap">
-    <p>© <span data-year>2026</span> Zachary Johnston. The 3D car is the team's Fusion 360 assembly, prepared and textured by me in Blender and rendered live with three.js.</p>
+    <p>© <span data-year>2026</span> Zachary Johnston. The 3D car is the team's Fusion 360 assembly, which I prepared and textured in Blender; it's rendered live with three.js.</p>
   </div>
 </footer>
 <script src="site.js" defer></script>
