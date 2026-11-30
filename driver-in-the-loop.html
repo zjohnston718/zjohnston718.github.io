@@ -4,8 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Driver-in-the-loop simulator | Zachary Johnston</title>
-<meta name="description" content="Driver-in-the-loop simulator: engineering case study by Zachary Johnston.">
-<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="An Assetto Corsa digital twin of an FSAE car, running physics from a custom suspension app, a TTC tire fit and team CFD: a case study by Zachary Johnston.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
@@ -27,67 +26,83 @@
       <header class="case-head">
         <a class="crumb" href="./#projects">All projects</a>
         <h1>Driver-in-the-loop simulator</h1>
-        <p class="case-summary">I built last season's car as a drivable digital twin in Assetto Corsa, from preparing the team's CAD assembly in Blender (the model at the top of this site) to the physics setup. It gives the team a repeatable way to try design changes in the sim and compare their effect in MoTeC telemetry.</p>
+        <p class="case-summary">A drivable digital twin of our car in Assetto Corsa. It uses my Blender model of last season's car, running this season's physics: suspension from my Suspension App, tires from my TTC fit and aerodynamics from the team's CFD. The team can drive the new car, and swap designs from the setup menu, before it exists.</p>
         <dl class="meta">
-              <div><dt>Role</dt><dd>Built the car model and workflow; coordinated data collection</dd></div>
+          <div><dt>Role</dt><dd>Built the car model and physics; Vehicle Dynamics Lead</dd></div>
           <div><dt>Team</dt><dd>Binghamton Motorsports (FSAE)</dd></div>
-          <div><dt>Timeline</dt><dd><span class="ph">[dates]</span></dd></div>
-          <div><dt>Tools</dt><dd>Assetto Corsa, Blender, Fusion 360, MoTeC</dd></div>
+          <div><dt>Timeline</dt><dd>Jan 2026 to present</dd></div>
+          <div><dt>Tools</dt><dd>Assetto Corsa, Custom Shaders Patch, Blender, MATLAB (Suspension App), Lua</dd></div>
         </dl>
       <div class="case-cta"><a class="btn btn-solid" href="./#car-steering">See it on the car</a></div>
       </header>
       <figure class="case-hero">
-        <div class="ph-fig">Main image</div>
+        <div class="ph-fig">Main image: the car on track in Assetto Corsa</div>
         <figcaption><span class="ph">[caption]</span></figcaption>
       </figure>
       <div class="results">
-            <div class="result"><span class="result-value"><span class="ph">[value]</span></span><span class="result-label"><span class="ph">[correlation]</span></span></div>
-        <div class="result"><span class="result-value"><span class="ph">[value]</span></span><span class="result-label"><span class="ph">[drivers / hours]</span></span></div>
-        <div class="result"><span class="result-value"><span class="ph">[value]</span></span><span class="result-label"><span class="ph">[setups tested]</span></span></div>
+        <div class="result"><span class="result-value">23</span><span class="result-label">aerodynamic designs from teammates' CFD, swappable from the setup menu</span></div>
+        <div class="result"><span class="result-value">+9% / +30%</span><span class="result-label">front / rear wheel-rate rocker plates I designed after the sim showed a soft car</span></div>
+        <div class="result"><span class="result-value">2</span><span class="result-label">physics versions: standard Assetto Corsa and extended CSP physics</span></div>
       </div>
       <div class="case-body">
-            <section class="case-section">
-          <h2>The problem</h2>
+        <section class="case-section">
+          <h2>Why a simulator</h2>
           <div class="prose">
-            <p><span class="ph">[why a simulator]</span></p>
+            <p>This season's combustion car is still being designed, but the team needs to know how its choices drive before parts are made: which aero package, which anti-roll bar holes, how stiff the suspension should be. The simulator puts every design decision the team has data for into one drivable car, so drivers can feel the difference back to back.</p>
           </div>
         </section>
         <section class="case-section">
           <h2>My role</h2>
           <div class="prose">
-            <p>I built the Fusion 360-to-Assetto Corsa workflow end to end: the car model, its physics setup and the telemetry comparison in MoTeC. I also coordinated collecting the data it needs from the other subteams.</p>
+            <p>I started the twin in January 2026 with last season's electric car and have kept it current as this season's design develops. I built the 3D model, chose and checked every physics input, and decide what the car file should represent.</p>
           </div>
         </section>
         <section class="case-section">
           <h2>Building the car model</h2>
           <div class="prose">
-            <p>I exported the team's Fusion 360 assembly of last season's car and edited it non-destructively in Blender, adding my own materials and textures, including the procedural carbon fiber. It's the model at the top of this site.</p>
-            <p><span class="ph">[editing details]</span></p>
+            <p>I exported the team's Fusion 360 assembly of last season's car and edited it non-destructively in Blender, adding my own materials and textures, including the procedural carbon fiber. It's the model at the top of this site. The new car isn't fully modeled yet, so the twin pairs this model with this season's physics; Assetto Corsa keeps the two separate.</p>
+            <figure class="case-fig"><a href="car-render-track.webp"><img src="car-render-track.webp" width="1920" height="1280" loading="lazy" alt="Render of last season's car on a race track at dusk, showing the carbon fiber bodywork and wings, the pushrod suspension and the Hoosier tires."></a><figcaption>My Blender model of last season's car (team design), rendered in Cycles and composited onto a CC0 track photo from Poly Haven.</figcaption></figure>
           </div>
         </section>
         <section class="case-section">
-          <h2>Approach</h2>
+          <h2>Where the physics comes from</h2>
           <div class="prose">
-            <p>The car's physics come from the team's own data, which I gathered across subteams: aerodynamic maps, engine dyno data, gearbox ratios and chassis flex measurements. A design change is run in the sim, and MoTeC telemetry is used to compare load transfer and handling response against the baseline car. <span class="ph">[rig details]</span></p>
-            <figure class="case-fig"><div class="ph-fig">Sim screenshot or rig</div><figcaption><span class="ph">[caption]</span></figcaption></figure>
+            <div class="versus-wrap">
+              <table class="datatable datatable-text">
+                <thead><tr><th scope="col">Physics</th><th scope="col">Source</th></tr></thead>
+                <tbody>
+                  <tr><td>Suspension geometry, wheel rates, anti-roll bar rates, mass and weight distribution</td><td>My <a href="suspension-dynamics.html">Suspension App</a>: every hardpoint from the car file, wheel rates through the motion ratio, bar rates for each blade hole</td></tr>
+                  <tr><td>Dampers</td><td>Tanner P4 dyno curves, converted to the wheel</td></tr>
+                  <tr><td>Tires</td><td>My <a href="tire-model.html">Magic Formula fit</a> to TTC data for our Hoosier, with a reduced-grip road compound to choose in setup</td></tr>
+                  <tr><td>Aerodynamics</td><td>Teammates' CFD results for the front wing, rear wing, undertray and nosecone; each design is a setup option</td></tr>
+                  <tr><td>Engine and drivetrain</td><td>Provisional: a stock CBR600RR dyno curve with a restrictor estimate, Honda gear ratios and the team's sprockets</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Every value in the car files is annotated with its source, and provisional values are labeled as such, so the team knows what to replace as measured data comes in.</p>
+            <figure class="case-fig"><div class="ph-fig">Setup menu with the aero design selectors</div><figcaption><span class="ph">[caption]</span></figcaption></figure>
           </div>
         </section>
         <section class="case-section">
-          <h2>Validation</h2>
+          <h2>Extended physics</h2>
           <div class="prose">
-            <p><span class="ph">[accuracy vs. real car]</span></p>
+            <p>A second version runs on Custom Shaders Patch physics. Drive and brake torque react through the chassis, as they do with our inboard differential, and suspension travel stops exactly where the hardware does: at the spring's 50.8 mm compression limit and the shock's top-out. A small Lua script logs suspension travel and in-game tire forces while driving, so ride height, the spring limit and the tire model can be checked against the Suspension App and the TTC fit.</p>
           </div>
         </section>
         <section class="case-section">
           <h2>Results</h2>
           <div class="prose">
-            <p><span class="ph">[impact]</span></p>
+            <p>Several teammates and I drove it, and we found the front end soft. That led me to design alternate rocker plates for the <a href="suspension-components.html">rockers</a> that raise wheel rate by 9% at the front and 30% at the rear on the same centerpieces, keeping the required travel.</p>
           </div>
         </section>
         <section class="case-section">
           <h2>What I'd do next</h2>
           <div class="prose">
-            <p><span class="ph">[next steps]</span></p>
+            <ul>
+              <li>Model the new car, starting with my rockers and shock towers, so the visible suspension matches the physics.</li>
+              <li>Replace the provisional engine, inertia and center-of-gravity values with measured ones.</li>
+              <li>Once the car runs, compare logged travel and lap data from the real car with the sim.</li>
+            </ul>
           </div>
         </section>
       </div>

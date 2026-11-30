@@ -492,5 +492,6 @@ p { margin: 0; }
 .datatable th, .datatable td { text-align: left; padding: 0.6rem 0.85rem; border-top: 1px solid var(--rule); }
 .datatable thead th { border-top: 0; font-family: var(--font-display); font-weight: 650; font-size: var(--step-0); }
 .datatable td + td { font-family: var(--font-data); font-variant-numeric: tabular-nums; }
+.datatable-text td + td { font-family: inherit; }
 .split-visual .tour-media { align-content: start; }
 .split-visual .tour-shot { aspect-ratio: 4 / 3; }

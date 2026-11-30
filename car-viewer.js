@@ -13,6 +13,7 @@ const VIEWS = {
   suspension: [1.2, 0.55, 1.15],
   tires: [1.45, 0.22, 0.6],
   steering: [0.32, 0.42, -0.78],
+  components: [0.55, 0.85, -1.05],
 };
 const DEFAULT_VIEW = { azimuth: 38, polar: 71, distance: 4.7, targetHeight: 0.36 };
 const FOV_V = 30;          // vertical field of view on wide screens (degrees)
