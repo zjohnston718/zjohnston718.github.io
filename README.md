@@ -26,7 +26,7 @@ Unfinished spots are short reminders in square brackets, such as `[team role, ye
    - Project pages (16:9): `<img src="suspension-plot.webp" alt="What the image shows">`
    - Export images at about 1600 px wide, as WebP or JPEG, to keep the site fast.
 3. Project titles and one-line results are written twice: in the project row on `index.html` and at the top of the project's own page. The 3D markers read their text from the rows on `index.html`, so there's nothing else to update.
-4. Résumé: upload it as `resume.pdf`.
+4. Resumé: upload it as `resume.pdf`.
 5. Email: replace `you@example.com` in all three places on that line (the link, the text and `data-copy`).
 
 To make the remaining reminders easy to spot again, uncomment the `.ph` block near the top of `site.css` (yellow highlight) and set `SHOW_DRAFT_COUNTER = true` in `site.js` (a "placeholders left" counter in the corner of each page).

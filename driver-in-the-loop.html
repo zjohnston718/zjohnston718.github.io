@@ -33,7 +33,7 @@
       <a href="./#projects">Projects</a>
       <a class="nav-wide" href="./#about">About</a>
       <a class="nav-wide" href="./#contact">Contact</a>
-      <a href="resume.pdf">Résumé</a>
+      <a href="resume.pdf">Resumé</a>
     </nav>
   </div>
 </header>
@@ -51,8 +51,8 @@
       <div class="case-cta"><a class="btn btn-solid" href="./#car-steering">See it on the car</a></div>
       </header>
       <figure class="case-hero">
-        <div class="ph-fig">Main image: the car on track in Assetto Corsa</div>
-        <figcaption><span class="ph">[caption]</span></figcaption>
+        <video poster="dil-onboard-poster.webp" width="1280" height="720" muted loop playsinline preload="none" data-autoplay aria-label="Onboard lap in Assetto Corsa from the driver's seat: the steering wheel display shows gear, speed and shift lights while the front suspension moves through corners."><source src="dil-onboard.webm" type="video/webm"><source src="dil-onboard.mp4" type="video/mp4"></video>
+        <figcaption>Onboard in Assetto Corsa: last season's EV2 model running IC27 physics, with the steering-wheel display and dash gear indicator working.</figcaption>
       </figure>
       <div class="results">
         <div class="result"><span class="result-value">23</span><span class="result-label">aerodynamic designs from teammates' CFD, swappable from the setup menu</span></div>
@@ -95,7 +95,7 @@
               </table>
             </div>
             <p>Every value in the car files is annotated with its source, and provisional values are labeled as such, so the team knows what to replace as measured data comes in.</p>
-            <figure class="case-fig"><div class="ph-fig">Setup menu with the aero design selectors</div><figcaption><span class="ph">[caption]</span></figcaption></figure>
+            <figure class="case-fig"><a href="dil-tire-force.webp"><img src="dil-tire-force.webp" width="1920" height="1184" loading="lazy" alt="Scatter plot of lateral force against slip angle from 0 to 8 degrees, logged in Assetto Corsa at wheel loads of 500, 800 and 1,100 N, with my Magic Formula fit drawn as a curve for each load. The 1,100 N data follow the fit closely; the 500 N data sit well below it."></a><figcaption>Lateral force logged in Assetto Corsa against my Magic Formula fit. The game's tire can't follow the fit's load-dependent cornering stiffness (&minus;27% at 500&nbsp;N, +3% at 1,100&nbsp;N), but the outside and inside tires err in opposite directions, so axle stiffness in a typical corner stays within about 2%.</figcaption></figure>
           </div>
         </section>
         <section class="case-section">
@@ -108,6 +108,7 @@
           <h2>Results</h2>
           <div class="prose">
             <p>Several teammates and I drove it, and we found the front end soft. That led me to design <a href="suspension-components.html">alternate rocker plates</a> that raise wheel rate by 9% at the front and 30% at the rear on the same centerpieces, while keeping the required travel.</p>
+            <figure class="case-fig"><a href="dil-suspension-travel.webp"><img src="dil-suspension-travel.webp" width="1920" height="1312" loading="lazy" alt="Two line plots of left and right wheel travel over one lap, front axle above and rear below, measured from static ride height. The front repeatedly reaches its stop line at +29 mm; the rear sits above its stop line at +5 mm for most of the lap."></a><figcaption>Wheel travel over one lap, logged in-game by my Lua script (standard physics). Under aero load the front reaches its stop on the straights, and the rear rides past its stop for about 60% of the lap.</figcaption></figure>
           </div>
         </section>
         <section class="case-section">

@@ -42,3 +42,18 @@ if (document.body.dataset.page === "project" && !location.hash) {
   addEventListener("load", toTop);
   [100, 300, 700].forEach((ms) => setTimeout(toTop, ms));
 }
+
+// Looping clips (<video data-autoplay>): play only while on screen. With reduced motion
+// they don't start on their own; controls are shown instead.
+const clips = document.querySelectorAll("video[data-autoplay]");
+if (clips.length) {
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const play = (v) => v.play().catch(() => { v.controls = true; });
+  clips.forEach((v) => { v.muted = true; if (still) v.controls = true; });
+  if (!still && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (e.isIntersecting) play(e.target); else e.target.pause();
+    }), { threshold: 0.25 });
+    clips.forEach((v) => io.observe(v));
+  } else if (!still) clips.forEach(play);
+}
